@@ -1,0 +1,17 @@
+# Build / dépendances
+target/
+node_modules/
+dist/
+.angular/
+
+# IDE
+.idea/
+*.iml
+
+# Secrets : ne JAMAIS committer (clés OpenAI, tokens Telegram / Discord)
+.env
+application-local.properties
+*.local.properties
+
+# Logs
+*.log
