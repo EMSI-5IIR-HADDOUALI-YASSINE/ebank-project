@@ -1,0 +1,6 @@
+# Copier ce fichier en "application-local.properties" (ignoré par Git) et renseigner vos valeurs.
+# Le profil "local" est activé par défaut (spring.profiles.default=local).
+spring.ai.openai.api-key=sk-...
+# Optionnels : les bots ne démarrent que si le token est renseigné
+telegram.bot.token=
+discord.bot.token=
