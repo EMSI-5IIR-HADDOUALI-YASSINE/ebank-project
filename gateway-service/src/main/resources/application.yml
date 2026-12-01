@@ -1,0 +1,39 @@
+server:
+  port: 8888
+spring:
+  application:
+    name: gateway-service
+  config:
+    import: optional:configserver:http://localhost:9999
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # Routage dynamique : http://localhost:8888/<NOM-DU-SERVICE>/...
+          discovery:
+            locator:
+              enabled: true
+          # Routes explicites (plus propres pour le front)
+          routes:
+            - id: customer-service
+              uri: lb://CUSTOMER-SERVICE
+              predicates:
+                - Path=/customers/**
+            - id: ebank-service
+              uri: lb://EBANK-SERVICE
+              predicates:
+                - Path=/accounts/**
+            - id: chatbot-service
+              uri: lb://EBANK-CHATBOT-SERVICE
+              predicates:
+                - Path=/chat/**
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "http://localhost:4200"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
