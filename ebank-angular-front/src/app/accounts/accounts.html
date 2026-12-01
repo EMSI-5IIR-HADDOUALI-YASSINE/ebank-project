@@ -1,0 +1,25 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="m-0">Comptes bancaires</h4>
+  <button class="btn btn-outline-primary btn-sm" (click)="load()">Rafraîchir</button>
+</div>
+@if (error(); as e) {
+  <div class="alert alert-danger">{{ e }}</div>
+}
+<table class="table table-striped table-sm">
+  <thead>
+    <tr><th>ID</th><th>Client</th><th>Type</th><th class="text-end">Solde</th><th>Créé le</th></tr>
+  </thead>
+  <tbody>
+    @for (a of accounts(); track a.id) {
+      <tr>
+        <td class="font-monospace small">{{ a.id }}</td>
+        <td>{{ a.customer.name }}</td>
+        <td>{{ a.type }}</td>
+        <td class="text-end">{{ a.balance | number: '1.2-2' }}</td>
+        <td>{{ a.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="5" class="text-muted">Aucun compte.</td></tr>
+    }
+  </tbody>
+</table>

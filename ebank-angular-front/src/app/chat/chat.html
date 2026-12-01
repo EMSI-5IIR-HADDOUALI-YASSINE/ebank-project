@@ -1,0 +1,18 @@
+<h4 class="mb-3">Chatbot EBank</h4>
+<div class="border rounded p-3 mb-3" style="min-height: 300px; max-height: 60vh; overflow-y: auto">
+  @for (m of messages(); track $index) {
+    <div class="mb-2" [class.text-end]="m.from === 'user'">
+      <span class="badge" [class.bg-primary]="m.from === 'user'" [class.bg-secondary]="m.from === 'bot'">
+        {{ m.from === 'user' ? 'Vous' : 'Agent' }}
+      </span>
+      <pre class="mb-0 mt-1" style="white-space: pre-wrap; font-family: inherit">{{ m.text }}</pre>
+    </div>
+  } @empty {
+    <span class="text-muted">Ex. : « tous les comptes bancaires sous forme d'un tableau »</span>
+  }
+  @if (loading()) { <div class="text-muted">L'agent réfléchit…</div> }
+</div>
+<form class="input-group" (ngSubmit)="send()">
+  <input class="form-control" name="query" [(ngModel)]="query" placeholder="Votre question…" autocomplete="off">
+  <button class="btn btn-primary" type="submit" [disabled]="loading()">Envoyer</button>
+</form>
