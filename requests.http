@@ -1,0 +1,28 @@
+### Tests REST (IntelliJ HTTP Client / VS Code REST Client) — via la Gateway
+
+### Clients
+GET http://localhost:8888/customers
+
+### Comptes
+GET http://localhost:8888/accounts
+
+### Créer un compte (remplacer customerId si besoin)
+POST http://localhost:8888/accounts
+Content-Type: application/json
+
+{ "initialBalance": 10000, "type": "CURRENT_ACCOUNT", "customerId": 1 }
+
+### Versement (remplacer {id})
+POST http://localhost:8888/accounts/{id}/deposit
+Content-Type: application/json
+
+{ "amount": 500 }
+
+### Virement
+POST http://localhost:8888/accounts/transfer
+Content-Type: application/json
+
+{ "sourceAccountId": "{id1}", "destinationAccountId": "{id2}", "amount": 1000 }
+
+### Chatbot
+GET http://localhost:8888/chat?query=Donne-moi tous les comptes sous forme de tableau&conversationId=C1
